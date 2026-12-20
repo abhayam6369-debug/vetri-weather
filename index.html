@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Now</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-default">
+  <div class="clouds" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="container">
+    <h1>Weather Now</h1>
+    <p class="subtitle">Live weather and 5-day forecast for any city</p>
+
+    <form id="search-form" class="search">
+      <input type="text" id="city-input" placeholder="Enter a city, e.g. Madurai" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <p id="message" class="message" role="alert" hidden></p>
+    <div id="loader" class="loader" hidden></div>
+
+    <section id="current" class="card current" hidden>
+      <div class="current-main">
+        <img id="current-icon" alt="Weather icon">
+        <div>
+          <h2 id="city-name"></h2>
+          <p id="description" class="description"></p>
+        </div>
+        <p id="temp" class="temp"></p>
+      </div>
+      <div class="details">
+        <div><span>Humidity</span><strong id="humidity"></strong></div>
+        <div><span>Wind speed</span><strong id="wind"></strong></div>
+      </div>
+    </section>
+
+    <section id="forecast-section" hidden>
+      <h3>5-Day Forecast</h3>
+      <div id="forecast" class="forecast"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
